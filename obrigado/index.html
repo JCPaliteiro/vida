@@ -47,6 +47,8 @@ button.cta,a.cta{display:block;width:100%;margin-top:20px;border:0;border-radius
 .err{color:#9b3b3b;font-size:15px;margin-top:10px;text-align:center}
 footer{margin-top:34px;font-size:13px;color:var(--ink-soft)}
 .legal{margin:12px 0 0;font-size:13px;line-height:1.6}.legal a{color:inherit;text-decoration:underline;text-underline-offset:2px;display:inline-block;padding:3px 2px}
+a.cta.wa{background:linear-gradient(100deg,#1E7A52,#2A9466);margin-top:14px}
+.ok .wa-t{margin:22px 0 0;font-size:16px;color:var(--ink-soft)}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -76,6 +78,7 @@ footer{margin-top:34px;font-size:13px;color:var(--ink-soft)}
   <section class="card ok" id="ok" hidden>
     <p class="big">Já está! ✨</p>
     <p>Enviei-te agora um email com as boas-vindas e o link do Zoom.<br>Se não o vires em 5 minutos, espreita o Spam ou as Promoções.</p>
+    <p class="wa-t">E entra no grupo de WhatsApp, para os lembretes e para caminharmos juntos 🤍</p><a class="cta wa" href="https://chat.whatsapp.com/BbX6pR8Dc5hBOEnHOIpdwA" target="_blank" rel="noopener">🌳 Entrar no grupo do Uma Só Vida™</a>
   </section>
 
   <section class="card" id="porta" hidden>
@@ -94,7 +97,7 @@ footer{margin-top:34px;font-size:13px;color:var(--ink-soft)}
   var combo = /[?&]combo=1\b/.test(q), FORM_COMBO = "";
   var passo = document.getElementById('passo'), ok = document.getElementById('ok'), f = document.getElementById('f');
   if (!liberado) { passo.hidden = true; document.getElementById('quase').hidden = true; document.getElementById('porta').hidden = false; return; }
-  if (combo && FORM_COMBO) { f.action = "https://assets.mailerlite.com/jsonp/909226/forms/" + FORM_COMBO + "/subscribe"; var c=document.getElementById('combo'); if (c) c.hidden = false; }
+  if (combo && FORM_COMBO) { f.action = "https://assets.mailerlite.com/jsonp/909226/forms/" + FORM_COMBO + "/subscribe"; var c=document.getElementById('combo'); if (c) c.hidden = false; document.querySelectorAll('.wa-combo').forEach(function(a){a.hidden=false;}); }
   f.addEventListener('submit', function(ev){
     ev.preventDefault(); var b = document.getElementById('b'), err = document.getElementById('err');
     err.hidden = true; b.disabled = true; b.textContent = 'A enviar…';
