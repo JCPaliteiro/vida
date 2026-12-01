@@ -228,6 +228,8 @@ footer .legal a{color:var(--indigo)}
   .guia,.fio{display:none}
 }
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.so-ads{display:none}.via-anuncio .so-ads{display:block}.via-anuncio .so-org{display:none}
 </style>
 <script src="pixel.js" defer></script>
 </head>
@@ -489,9 +491,10 @@ footer .legal a{color:var(--indigo)}
       <p class="nota">9 horas em 3 noites, online via Zoom, com gravação durante 1 ano. As inscrições fecham na sexta, 4 de dezembro, às 15h, antes da primeira noite, e não reabrem.</p>
       <div class="lista" style="text-align:center" data-comopagar>
         <h3>Como pagar</h3>
-        <p style="margin-top:8px;color:var(--ink-soft)">Pagas aqui mesmo, com toda a segurança (Stripe): cartão, MB WAY, Multibanco, Apple Pay ou Google Pay. Logo a seguir, escreves o teu nome e email e recebes no email o acesso e o grupo de WhatsApp.</p>
-        <p style="margin-top:8px;color:var(--ink-soft)">Preferes pagar por transferência bancária? Fala comigo e envio-te os dados em privado.</p>
-        <p style="margin-top:14px"><a href="#" data-other style="color:var(--indigo);font-weight:500">Falar comigo no WhatsApp</a></p>
+        <div class="so-org"><p style="margin-top:8px;color:var(--ink-soft)">Podes pagar por MB WAY ou transferência bancária. Se precisares de pagar com cartão ou PayPal, diz-me e envio-te o link. Ao tocares no botão, abre-se uma conversa comigo no WhatsApp.</p></div>
+        <div class="so-ads"><p style="margin-top:8px;color:var(--ink-soft)">Pagas aqui mesmo, com toda a segurança (Stripe): cartão, MB WAY, Multibanco, Apple Pay ou Google Pay. Logo a seguir, escreves o teu nome e email e recebes no email o acesso e o grupo de WhatsApp.</p>
+        <p style="margin-top:8px;color:var(--ink-soft)">Preferes pagar por transferência bancária? Fala comigo e envio-te os dados em privado.</p></div>
+        <p style="margin-top:14px"><a href="#" data-other style="color:var(--indigo);font-weight:500">Pedir os dados de pagamento</a></p>
       </div>
 
       <div class="lista" id="lista-de-espera" hidden>
@@ -566,7 +569,9 @@ document.documentElement.classList.add("js");
   var CURSO = "Uma Só Vida™ (4, 9 e 14 dez)", WHATS = "351933416434";
   var wa = function(t){ return "https://wa.me/" + WHATS + "?text=" + encodeURIComponent(t); };
   var ext = function(a,h){ if(!a) return; a.href = h; a.target = "_blank"; a.rel = "noopener"; };
-  var pay = function(a,u,h){ if(!a) return; if(u){ a.href = u; a.removeAttribute("target"); } else ext(a,h); };
+  var ADS = (function(){ var q = location.search, k = "jcp_via_anuncio"; var a = /[?&](utm_source=meta|fbclid=|via=anuncio)/.test(q); try { if (a) sessionStorage.setItem(k,"1"); else a = sessionStorage.getItem(k) === "1"; } catch(e){} return a; })();
+  if (ADS) { document.documentElement.classList.add("via-anuncio"); document.querySelectorAll('a[href*="joaopaliteiro.com/"]').forEach(function(a){ if (/\/\/(dezembro|vida|retiros|conselho)\.joaopaliteiro\.com\//.test(a.href) && a.href.indexOf("via=anuncio") < 0) a.href = a.href.replace(/\/(#|$)/, "/?via=anuncio$1"); }); }
+  var pay = function(a,u,h){ if(!a) return; if(ADS && u){ a.href = u; a.removeAttribute("target"); } else ext(a,h); };
   var reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* --- preços e estado aberto/fechado (o fechado já está no HTML) --- */
@@ -583,6 +588,7 @@ document.documentElement.classList.add("js");
     if (!gfirst) grid.closest(".pgrupo").hidden = true;
     if (gi === 0) first = gfirst;
   });
+  if (ADS) { var o = document.querySelector("[data-other]"); if (o) o.textContent = "Falar comigo no WhatsApp"; }
   ext(document.querySelector("[data-other]"), wa("Olá João! Quero inscrever-me no " + CURSO + (first ? " (" + first.dataset.price + ")" : "") + ". Podes enviar-me os dados para pagar?"));
   var hp = document.querySelector("[data-hoje-preco]"), hb = document.querySelector("[data-hoje-btn]");
   var bt = document.querySelector("[data-barra-txt]"), bb = document.querySelector("[data-barra-btn]");
