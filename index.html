@@ -451,7 +451,7 @@ footer .legal a{color:var(--indigo)}
         <p class="ptit">Só as 3 noites</p>
         <p class="pdesc">Uma Só Vida™ · 4, 9 e 14 de dezembro · 9 horas</p>
         <div class="precos" data-grid data-item="Uma Só Vida™ (4, 9 e 14 dez)">
-          <div class="pc" data-deadline="2026-12-01T23:59:59Z" data-stripe="https://buy.stripe.com/eVqbJ094U9xW62S6Pq4Ja0r" data-price="180 €" data-name="Early Bird" data-from="">
+          <div class="pc" data-deadline="2026-12-02T02:59:59Z" data-stripe="https://buy.stripe.com/eVqbJ094U9xW62S6Pq4Ja0r" data-price="180 €" data-name="Early Bird" data-from="">
             <div class="tag">Early Bird</div><div class="val">180 €</div>
             <div class="ate">até terça, 1 de dezembro, às 23h59</div>
             <a class="btn" href="#" data-pagar>Garantir o meu lugar</a>
@@ -473,17 +473,19 @@ footer .legal a{color:var(--indigo)}
         <p class="ptit">A Ascensão de Dezembro</p>
         <p class="pdesc">As 3 noites + Retiro do Solstício (sáb 19 dez, 6 h) + Serão com o Conselho Cármico (qua 30 dez, 4 h) · 19 horas · em separado 475 €</p>
         <div class="precos" data-grid data-item="A Ascensão de Dezembro (3 noites + Retiro 19 dez + Serão 30 dez)">
-          <div class="pc" data-deadline="2026-12-01T23:59:59Z" data-stripe="https://buy.stripe.com/cNi28q94UeSg8b0b5G4Ja0o" data-stripe-prest="https://buy.stripe.com/4gMeVcepefWk62S3De4Ja0q" data-price="295 €" data-name="Early Bird" data-from="">
+          <div class="pc" data-deadline="2026-12-02T02:59:59Z" data-stripe="https://buy.stripe.com/cNi28q94UeSg8b0b5G4Ja0o" data-stripe-prest="https://buy.stripe.com/4gMeVcepefWk62S3De4Ja0q" data-prest-txt="180 € na inscrição + 85 € até 15 dez + 60 € até 26 dez" data-price="295 €" data-name="Early Bird" data-from="">
             <div class="tag">Early Bird</div><div class="val">295 €</div>
             <div class="ate">até terça, 1 de dezembro, às 23h59</div>
             <a class="btn" href="#" data-pagar>Quero subir os três degraus</a>
             <p class="prest">ou em 3 prestações (325 €): <b>180 €</b> na inscrição · <b>85 €</b> até 15 dez · <b>60 €</b> até 26 dez</p>
             <a class="link-prest" href="#" data-prest>Quero pagar em 3 prestações</a>
           </div>
-          <div class="pc" data-deadline="2026-12-04T15:00:00Z" data-stripe="https://buy.stripe.com/00w4gy1Csh0o3UKgq04Ja0p" data-price="375 €" data-name="Preço normal" data-from="a partir de quarta, 2 de dezembro">
+          <div class="pc" data-deadline="2026-12-04T15:00:00Z" data-stripe="https://buy.stripe.com/00w4gy1Csh0o3UKgq04Ja0p" data-stripe-prest="https://buy.stripe.com/4gMeVcepefWk62S3De4Ja0q" data-prest-txt="180 € na inscrição + 125 € até 15 dez + 100 € até 26 dez" data-price="375 €" data-name="Preço normal" data-from="a partir de quarta, 2 de dezembro">
             <div class="tag">Preço normal</div><div class="val">375 €</div>
             <div class="ate">até sexta, 4 de dezembro, às 15h</div>
             <a class="btn" href="#" data-pagar>Quero subir os três degraus</a>
+            <p class="prest">ou em 3 prestações (405 €): <b>180 €</b> na inscrição · <b>125 €</b> até 15 dez · <b>100 €</b> até 26 dez</p>
+            <a class="link-prest" href="#" data-prest>Quero pagar em 3 prestações</a>
           </div>
         </div>
         <p class="nota" style="margin-top:14px"><a href="https://dezembro.joaopaliteiro.com/" style="color:var(--indigo);font-weight:500">Ver A Ascensão de Dezembro →</a></p>
@@ -583,7 +585,7 @@ document.documentElement.classList.add("js");
       if (!gfirst) { gfirst = c; c.classList.add("featured"); }
       else { c.classList.add("later"); if (c.dataset.from) c.querySelector(".ate").textContent = c.dataset.from; }
       pay(c.querySelector("[data-pagar]"), c.dataset.stripe, wa("Olá João! Quero o meu lugar: " + item + ", a " + c.dataset.price + " (" + c.dataset.name + "). Podes enviar-me os dados para pagar?"));
-      pay(c.querySelector("[data-prest]"), c.dataset.stripePrest, wa("Olá João! Quero o " + item + " em 3 prestações (180 € na inscrição + 85 € até 15 dez + 60 € até 26 dez). Podes enviar-me os dados para pagar a 1.ª?"));
+      pay(c.querySelector("[data-prest]"), c.dataset.stripePrest, wa("Olá João! Quero o " + item + " em 3 prestações (" + c.dataset.prestTxt + "). Podes enviar-me os dados para pagar a 1.ª?"));
     });
     if (!gfirst) grid.closest(".pgrupo").hidden = true;
     if (gi === 0) first = gfirst;
